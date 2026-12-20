@@ -153,4 +153,3 @@ set_property(
 	PROPERTY VS_USER_PROPS 
 	"${CMAKE_CURRENT_SOURCE_DIR}/cmake/build_stl_modules.props"
 )
-
