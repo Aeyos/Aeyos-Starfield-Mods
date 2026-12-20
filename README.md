@@ -54,7 +54,7 @@ After a successful Release build, create the Starfield mod archive:
 This creates:
 
 - `Package\Data\SFSE\Plugins\DontTouchMyFavs.dll`
-- `Package\DontTouchMyFavs.v1.0.4.zip`
+- `Package\DontTouchMyFavs.v1.0.5.zip`
 
 UI detection checks for:
 

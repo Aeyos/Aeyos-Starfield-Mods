@@ -330,7 +330,14 @@ namespace DontTouchMyFavs::Hooks
 	{
 		g_uiProfile = DetectUiProfile();
 		INFO("Detected UI profile: {}", GetUiProfileName(g_uiProfile));
-		WARN("Runtime hook installation is disabled in safe compatibility mode");
+		if (const auto* tasks = SFSE::GetTaskInterface()) {
+			tasks->AddPermanentTask([]() noexcept {
+				ProcessInventoryUi();
+			});
+			INFO("Installed full-screen inventory UI task");
+			return true;
+		}
+		WARN("Could not access SFSE task interface");
 		return false;
 	}
 
