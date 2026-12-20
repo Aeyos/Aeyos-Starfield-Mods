@@ -108,40 +108,18 @@
 #undef max
 
 using namespace std::literals;
-using namespace REL::literals;
 
 #define DLLEXPORT extern "C" [[maybe_unused]] __declspec(dllexport)
 
 // Plugin
-#include "Plugin.h"
+namespace Plugin
+{
+	inline constexpr auto NAME = "DontTouchMyFavs"sv;
+	inline constexpr auto AUTHOR = "Aeyos"sv;
+	inline constexpr std::uint32_t Version = 10001u;
+}
 
-// DKUtil
-#include "DKUtil/Hook.hpp"
-#include "DKUtil/Logger.hpp"
-
-// SFSEPlugin_Version
-DLLEXPORT constinit auto SFSEPlugin_Version = []() noexcept {
-	SFSE::PluginVersionData data{};
-
-	data.PluginVersion(Plugin::Version);
-	data.PluginName(Plugin::NAME);
-	data.AuthorName(Plugin::AUTHOR);
-
-	// REL::ID usage instead of REL::Offset
-	//data.UsesAddressLibrary(true);
-	// Version independent signature scanning
-	//data.UsesSigScanning(true);
-
-	// Uses version specific structure definitions
-	//data.IsLayoutDependent(true);
-	//data.HasNoStructUse(true);
-
-	data.CompatibleVersions({
-		REL::Version(1, 16, 244, 0),
-	});
-	data.MinimumRequiredXSEVersion(REL::Version(0, 2, 21, 0));
-	data.IsLayoutDependent(true);
-
-	return data;
-}();
+#define INFO(...) REX::INFO(__VA_ARGS__)
+#define WARN(...) REX::WARN(__VA_ARGS__)
+#define ERROR(...) REX::ERROR(__VA_ARGS__)
 

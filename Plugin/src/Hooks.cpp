@@ -2,8 +2,6 @@
 
 #include "LockManager.h"
 
-#include "DKUtil/Logger.hpp"
-
 #include <algorithm>
 #include <cstdint>
 #include <chrono>
@@ -332,14 +330,6 @@ namespace DontTouchMyFavs::Hooks
 	{
 		g_uiProfile = DetectUiProfile();
 		INFO("Detected UI profile: {}", GetUiProfileName(g_uiProfile));
-		const auto runtime = REL::Module::get().version();
-		if (runtime != REL::Version(1, 8, 86, 0) &&
-			runtime != REL::Version(1, 7, 36, 0)) {
-			WARN(
-				"Runtime {} has no verified address-library layout; runtime hooks remain disabled",
-				runtime.string());
-			return false;
-		}
 		const bool transfer = TransferHook::Install();
 		INFO("Dont Touch My Favs hook: transfer={}", transfer);
 

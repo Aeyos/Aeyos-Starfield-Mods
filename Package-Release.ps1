@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repo = $PSScriptRoot
-$buildDll = Join-Path $repo "build\$Configuration\DontTouchMyFavs.dll"
+$buildDll = Join-Path $repo "build\windows\x64\release\DontTouchMyFavs.dll"
 if (!(Test-Path $buildDll)) {
     $buildDll = Join-Path $repo "build\DontTouchMyFavs.dll"
 }

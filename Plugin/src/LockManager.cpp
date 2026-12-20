@@ -1,7 +1,5 @@
 #include "LockManager.h"
 
-#include "DKUtil/Logger.hpp"
-
 #include <filesystem>
 #include <fstream>
 

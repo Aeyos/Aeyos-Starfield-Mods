@@ -4,3 +4,6 @@
 [submodule "extern/CommonLibSF"]
 	path = extern/CommonLibSF
 	url = https://github.com/Starfield-Reverse-Engineering/CommonLibSF.git
+[submodule "extern/CommonLibSF-Modern"]
+	path = extern/CommonLibSF-Modern
+	url = https://github.com/libxse/commonlibsf.git
