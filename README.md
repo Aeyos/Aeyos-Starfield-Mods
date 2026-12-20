@@ -41,6 +41,21 @@ The Star UI button and hold-to-set-minimum interaction are not yet implemented. 
 cmake --build build --config Release
 ```
 
+## Package for installation
+
+After a successful Release build, create the Starfield mod archive:
+
+```powershell
+.\Package-Release.ps1
+```
+
+This creates:
+
+- `Package\Data\SFSE\Plugins\DontTouchMyFavs.dll`
+- `Package\DontTouchMyFavs.v1.0.0.zip`
+
+Install the zip with a mod manager or extract the `Data` folder into the Starfield game directory. SFSE must already be installed.
+
 The template build scripts can deploy or package the plugin when configured according to the build output and `Plugin/dist/rules`.
 
 ## Repository layout
