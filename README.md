@@ -54,7 +54,7 @@ After a successful Release build, create the Starfield mod archive:
 This creates:
 
 - `Package\Data\SFSE\Plugins\DontTouchMyFavs.dll`
-- `Package\DontTouchMyFavs.v1.0.1.zip`
+- `Package\DontTouchMyFavs.v1.0.2.zip`
 
 Install the zip with a mod manager or extract the `Data` folder into the Starfield game directory. SFSE must already be installed.
 
