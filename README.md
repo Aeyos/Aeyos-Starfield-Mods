@@ -21,6 +21,8 @@ Locked selected items show **[LOCK]** immediately before their quantity in the i
 
 The lock-state core, JSON persistence, and a transfer virtual-function guard are implemented and build successfully with CommonLibSF.
 
+The plugin declares Starfield `1.16.244` compatibility and deliberately disables runtime hooks unless their Address Library layout has been verified.
+
 The Star UI button and hold-to-set-minimum interaction are not yet implemented. They require exact reverse-engineered ContainerMenu/InventoryMenu row and Scaleform symbols for the selected Starfield runtime. The native transfer guard prevents locked-item moves once those runtime lock entries are populated.
 
 ## Requirements
@@ -52,7 +54,7 @@ After a successful Release build, create the Starfield mod archive:
 This creates:
 
 - `Package\Data\SFSE\Plugins\DontTouchMyFavs.dll`
-- `Package\DontTouchMyFavs.v1.0.0.zip`
+- `Package\DontTouchMyFavs.v1.0.1.zip`
 
 Install the zip with a mod manager or extract the `Data` folder into the Starfield game directory. SFSE must already be installed.
 

@@ -136,7 +136,11 @@ DLLEXPORT constinit auto SFSEPlugin_Version = []() noexcept {
 	//data.IsLayoutDependent(true);
 	//data.HasNoStructUse(true);
 
-	data.CompatibleVersions({ SFSE::RUNTIME_LATEST });
+	data.CompatibleVersions({
+		REL::Version(1, 16, 244, 0),
+	});
+	data.MinimumRequiredXSEVersion(REL::Version(0, 2, 21, 0));
+	data.IsLayoutDependent(true);
 
 	return data;
 }();
