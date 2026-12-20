@@ -16,12 +16,11 @@ namespace
 			INFO("Post-load phase reached");
 			break;
 		case SFSE::MessagingInterface::kPostPostLoad:
-			INFO("Checking runtime hook compatibility");
-			if (DontTouchMyFavs::Hooks::Install()) {
-				INFO("Runtime hooks installed");
-			} else {
-				WARN("Runtime hooks are unavailable for this Starfield layout; plugin state and persistence remain active");
-			}
+			INFO(
+				"Detected UI profile: {}",
+				DontTouchMyFavs::Hooks::GetUiProfileName(
+					DontTouchMyFavs::Hooks::DetectUiProfile()));
+			INFO("Runtime hooks disabled by safe compatibility mode");
 			break;
 		default:
 			break;

@@ -330,15 +330,8 @@ namespace DontTouchMyFavs::Hooks
 	{
 		g_uiProfile = DetectUiProfile();
 		INFO("Detected UI profile: {}", GetUiProfileName(g_uiProfile));
-		const bool transfer = TransferHook::Install();
-		INFO("Dont Touch My Favs hook: transfer={}", transfer);
-
-		if (const auto* tasks = SFSE::GetTaskInterface()) {
-			tasks->AddPermanentTask([]() noexcept {
-				ProcessInventoryUi();
-			});
-		}
-		return transfer;
+		WARN("Runtime hook installation is disabled in safe compatibility mode");
+		return false;
 	}
 
 	void UpdateInventoryUi() noexcept
