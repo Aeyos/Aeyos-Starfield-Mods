@@ -1,66 +1,45 @@
-# 📑 SFSE Plugin Template
-Native dll plugin for [starfield script extender](https://github.com/ianpatt/sfse).
+# Dont Touch My Favs
 
-[Create a new plugin project from this template](https://github.com/new?template_name=SF_PluginTemplate&template_owner=gottyduke) and wait for the first workflow action to finish, it will setup project automatically.
+An SFSE plugin for Starfield that adds item locking to inventory and container UI.
 
-## 📖 License
+## Behavior
 
-By using [this branch](https://github.com/gottyduke/SF_PluginTemplate/tree/main), you agree to comply with [CommonLibSF](https://github.com/Starfield-Reverse-Engineering/CommonLibSF) license, which is [GPL-3.0-or-later](COPYING) WITH [Modding Exception AND GPL-3.0 Linking Exception (with Corresponding Source)](EXCEPTIONS). Specifically, the Modded Code is Starfield (and its variants) and Modding Libraries include [Starfield Script Extender](https://github.com/ianpatt/sfse) and [DKUtil](https://github.com/gottyduke/DKUtil/) (and variants).  
+- **Locked items remain usable**: Weapons, armor, aids, ammo, and other consumables work normally while locked.
+- **Locked items cannot leave the current container**: Transfer and sell actions are blocked for that container.
+- **Hold the Lock action**: Set a minimum quantity for the selected stack.
+- **Minimum quantity**: Only units above the configured minimum can be taken from the container.
 
-To put it shortly: when you distribute a binary linked against CommonLibSF, you are obliged to provide access to the source code as well.  
+## Status
 
-## ⚙ Requirements
+This repository is an SFSE/C++ implementation scaffold. Reverse-engineered inventory, container, UI, and transfer hooks still need to be connected to the selected Starfield build. The lock rules and configuration format are being developed in a testable core before game-hook integration.
 
-- [CMake 3.26+](https://cmake.org/)
-  - Add this to your `PATH` during installtion/updating
-- [PowerShell](https://github.com/PowerShell/PowerShell/releases/latest)
-- [Vcpkg](https://github.com/microsoft/vcpkg)
-  - Set the `VCPKG_ROOT` environment variable to the path of the vcpkg folder
-  - Make sure your local vcpkg port is up-to-date by pulling the latest and do `vcpkg integrate install`
-- [Visual Studio Community 2022](https://visualstudio.microsoft.com/)
-  - Desktop development with C++
-- [Starfield Steam Distribution](#-deployment)
-  - Set the `SFPath` environment variable to the path of the game installation
-  
-## ⬇️ Get started
+## Requirements
 
-### 💻 Register Visual Studio as a Generator
+- Starfield Script Extender (SFSE)
+- Starfield Steam distribution
+- Windows 10/11
+- Visual Studio 2022 with Desktop development with C++
+- CMake 3.26+
+- PowerShell
+- Vcpkg with `VCPKG_ROOT` set
+- Set `SFPath` to the Starfield game folder
 
-- Open `x64 Native Tools Command Prompt`
-- Run `cmake`
-- Close the cmd window
+## Build
 
-### 📦 Dependencies
-
-- [CommonLibSF](https://github.com/Starfield-Reverse-Engineering/CommonLibSF)
-- [DKUtil](https://github.com/gottyduke/DKUtil)
-
-These dependencies can be configured through the git submodule by running `update-submodule.bat`. Alternatively, the dependencies can also use a local git repository, by setting the `CommonLibSFPath` and `DKUtilPath` environment variables to the path of the local git repository.
-
-In order to enable local git repository lookup, existing folders within `extern` should be **removed**.
-
-> To prevent duplicating submodules in multiple local projects, it's recommended to clone the CommonLibSF and DKUtil repositories locally. Then, set the environment path accordingly, this ensures all projects share the same package.  
-
-> Additionally, you can use a personal fork of CommonLibSF; this setup makes testing modifications with a plugin project easily.
-
-### 🔨 Building
-
-```
+```powershell
 .\make-sln-msvc.bat
 cmake --build build --config Release
 ```
-A Visual Studio solution will be generated inside `build` folder.
 
-### ❓ Development FAQ.
+The template build scripts can deploy or package the plugin when configured according to the build output and `Plugin/dist/rules`.
 
-Check out the [wiki page](https://github.com/gottyduke/SF_PluginTemplate/wiki/Common-FAQ.) and/or feel free to open an issue.  
+## Repository layout
 
-### ➕ Addon
+- `Plugin/src/`: SFSE plugin entry point and future game hooks
+- `Plugin/dist/`: Mod package rules and default configuration
+- `Plugin/CMakeLists.txt`: Native build configuration
+- `DESIGN.md`: Locking, quantity, and persistence design
 
-This project bundles [DKUtil](https://github.com/gottyduke/DKUtil).  
-This project has auto deployment rules for easier build-and-test, build-and-package features, using simple json rules. [Read more here!](https://github.com/gottyduke/SF_PluginTemplate/wiki/Custom-deployment-rules)  
+## License
 
-## 🏅 Credits
-
-- [ianpatt's starfield script extender](https://github.com/ianpatt/sfse).
-- [CommonLibSF, a collaborative effort project](https://github.com/Starfield-Reverse-Engineering/CommonLibSF)
+The plugin template is distributed under GPL-3.0-or-later with the modding and linking exceptions included in `COPYING` and `EXCEPTIONS`.

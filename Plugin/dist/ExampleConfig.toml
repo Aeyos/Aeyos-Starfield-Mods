@@ -1,0 +1,6 @@
+; Dont Touch My Favs
+; Reserved settings for the future UI and persistence implementation.
+
+[lock]
+holdDurationMs = 500
+defaultMinimumQuantity = 1

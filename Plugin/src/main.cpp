@@ -1,6 +1,7 @@
-/* 
- * https://github.com/Starfield-Reverse-Engineering/CommonLibSF
- * This plugin template links against CommonLibSF
+/*
+ * Dont Touch My Favs
+ * Starfield lock and minimum-quantity inventory mod
+ * https://github.com/Aeyos/Starfield-Dont-Touch-My-Favs
  */
 
 #include "DKUtil/Hook.hpp"
@@ -11,8 +12,10 @@ namespace
 	{
 		switch (a_msg->type) {
 		case SFSE::MessagingInterface::kPostLoad:
-			{
-			}
+			INFO("Post-load phase reached");
+			break;
+		case SFSE::MessagingInterface::kGameLoaded:
+			INFO("Save game loaded");
 			break;
 		default:
 			break;
@@ -20,27 +23,17 @@ namespace
 	}
 }
 
-/**
-// for preload plugins
-void SFSEPlugin_Preload(SFSE::LoadInterface* a_sfse);
-/**/
-
 DLLEXPORT bool SFSEAPI SFSEPlugin_Load(const SFSE::LoadInterface* a_sfse)
 {
 #ifndef NDEBUG
-	MessageBoxA(NULL, "Loaded. You can now attach the debugger or continue execution.", Plugin::NAME.data(), NULL);
+	MessageBoxA(NULL, "Dont Touch My Favs loaded. Attach the debugger or continue execution.", Plugin::NAME.data(), NULL);
 #endif
 
 	SFSE::Init(a_sfse, false);
 	DKUtil::Logger::Init(Plugin::NAME, std::to_string(Plugin::Version));
 	INFO("{} v{} loaded", Plugin::NAME, Plugin::Version);
-
-	// do stuff
-	// this allocates 1024 bytes for development builds, you can
-	// adjust the value accordingly with the log result for release builds
-	//SFSE::AllocTrampoline(1 << 10);
+	INFO("Container lock and minimum-quantity UI hooks are pending implementation");
 
 	SFSE::GetMessagingInterface()->RegisterListener(MessageCallback);
-
 	return true;
 }
