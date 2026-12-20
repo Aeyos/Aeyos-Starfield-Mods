@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 // c
 #include <cassert>
@@ -144,3 +144,4 @@ DLLEXPORT constinit auto SFSEPlugin_Version = []() noexcept {
 
 	return data;
 }();
+
