@@ -9,6 +9,14 @@ An SFSE plugin for Starfield that adds item locking to inventory and container U
 - **Hold the Lock action**: Set a minimum quantity for the selected stack.
 - **Minimum quantity**: Only units above the configured minimum can be taken from the container.
 
+## Controls
+
+- In the full-screen `InventoryMenu` only, press **F** to toggle the selected item lock.
+- Hold **F** for 500 ms to set the item's minimum quantity to the currently shown stack quantity.
+- F does not activate in `HUDMenu`, quick loot, or in-world overlays.
+
+Locked selected items show **[LOCK]** immediately before their quantity in the inventory row.
+
 ## Status
 
 The lock-state core, JSON persistence, and a transfer virtual-function guard are implemented and build successfully with CommonLibSF.
