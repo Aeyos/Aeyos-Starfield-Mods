@@ -48,14 +48,7 @@ namespace DontTouchMyFavs::Hooks
 			if (!ui || !ui->IsMenuOpen(RE::BSFixedString("InventoryMenu"))) {
 				return nullptr;
 			}
-
-			for (auto& menuPtr : ui->menuStack) {
-				auto* menu = menuPtr.get();
-				if (menu && menu->menuName == "InventoryMenu") {
-					return menu;
-				}
-			}
-			return nullptr;
+			return ui->GetMenu(RE::BSFixedString("InventoryMenu")).get();
 		}
 
 		void SetSelectedRowMarker(

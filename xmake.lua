@@ -1,7 +1,7 @@
 set_xmakever("3.0.9")
 
 set_project("DontTouchMyFavs")
-set_version("1.0.5")
+set_version("1.0.6")
 set_license("GPL-3.0-or-later")
 set_languages("c++23")
 set_warnings("allextra")
