@@ -11,7 +11,9 @@ An SFSE plugin for Starfield that adds item locking to inventory and container U
 
 ## Status
 
-This repository is an SFSE/C++ implementation scaffold. Reverse-engineered inventory, container, UI, and transfer hooks still need to be connected to the selected Starfield build. The lock rules and configuration format are being developed in a testable core before game-hook integration.
+The lock-state core, JSON persistence, and a transfer virtual-function guard are implemented and build successfully with CommonLibSF.
+
+The Star UI button and hold-to-set-minimum interaction are not yet implemented. They require exact reverse-engineered ContainerMenu/InventoryMenu row and Scaleform symbols for the selected Starfield runtime. The native transfer guard prevents locked-item moves once those runtime lock entries are populated.
 
 ## Requirements
 

@@ -115,6 +115,38 @@ target_precompile_headers(
 		src/PCH.h
 )
 
+enable_testing()
+
+add_executable(
+	LockManagerTest
+	${CMAKE_CURRENT_SOURCE_DIR}/../tests/LockManagerTest.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/LockManager.cpp
+)
+
+target_include_directories(
+	LockManagerTest
+	PRIVATE
+		${CMAKE_CURRENT_BINARY_DIR}/include
+		${CMAKE_CURRENT_SOURCE_DIR}/src
+		${CMAKE_CURRENT_SOURCE_DIR}/../extern/DKUtil/include
+		${CMAKE_CURRENT_SOURCE_DIR}/../extern/CommonLibSF/CommonLibSF/include
+)
+
+target_precompile_headers(
+	LockManagerTest
+	PRIVATE
+		${CMAKE_CURRENT_SOURCE_DIR}/src/PCH.h
+)
+
+target_link_libraries(
+	LockManagerTest
+	PRIVATE
+		DKUtil::DKUtil
+		spdlog::spdlog
+)
+
+add_test(NAME LockManagerTest COMMAND LockManagerTest)
+
 set_property(
 	TARGET 
 	${PROJECT_NAME}
@@ -122,11 +154,3 @@ set_property(
 	"${CMAKE_CURRENT_SOURCE_DIR}/cmake/build_stl_modules.props"
 )
 
-# update deployments
-add_custom_command(
-	TARGET 
-	${PROJECT_NAME} 
-	POST_BUILD
-	COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File 
-		"${CMAKE_CURRENT_SOURCE_DIR}/!update.ps1" "DISTRIBUTE" "${PROJECT_VERSION}" "${CMAKE_CURRENT_BINARY_DIR}/$(ConfigurationName)" "${PROJECT_NAME}" 
-)

@@ -4,6 +4,9 @@
  * https://github.com/Aeyos/Starfield-Dont-Touch-My-Favs
  */
 
+#include "LockManager.h"
+#include "Hooks.h"
+
 #include "DKUtil/Hook.hpp"
 
 namespace
@@ -14,8 +17,11 @@ namespace
 		case SFSE::MessagingInterface::kPostLoad:
 			INFO("Post-load phase reached");
 			break;
-		case SFSE::MessagingInterface::kGameLoaded:
-			INFO("Save game loaded");
+		case SFSE::MessagingInterface::kPostPostLoad:
+			INFO("Installing runtime hooks");
+			if (!DontTouchMyFavs::Hooks::Install()) {
+				ERROR("One or more runtime hooks could not be installed");
+			}
 			break;
 		default:
 			break;
@@ -32,7 +38,9 @@ DLLEXPORT bool SFSEAPI SFSEPlugin_Load(const SFSE::LoadInterface* a_sfse)
 	SFSE::Init(a_sfse, false);
 	DKUtil::Logger::Init(Plugin::NAME, std::to_string(Plugin::Version));
 	INFO("{} v{} loaded", Plugin::NAME, Plugin::Version);
-	INFO("Container lock and minimum-quantity UI hooks are pending implementation");
+	INFO("Container lock and minimum-quantity subsystem initialized");
+
+	DontTouchMyFavs::LockManager::GetSingleton().Load();
 
 	SFSE::GetMessagingInterface()->RegisterListener(MessageCallback);
 	return true;
