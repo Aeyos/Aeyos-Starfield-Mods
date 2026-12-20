@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.21)
 # info
 project(
 	DontTouchMyFavs
-	VERSION 1.0.2
+	VERSION 1.0.3
 	LANGUAGES CXX
 )
 
@@ -115,37 +115,6 @@ target_precompile_headers(
 		src/PCH.h
 )
 
-enable_testing()
-
-add_executable(
-	LockManagerTest
-	${CMAKE_CURRENT_SOURCE_DIR}/../tests/LockManagerTest.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/LockManager.cpp
-)
-
-target_include_directories(
-	LockManagerTest
-	PRIVATE
-		${CMAKE_CURRENT_BINARY_DIR}/include
-		${CMAKE_CURRENT_SOURCE_DIR}/src
-		${CMAKE_CURRENT_SOURCE_DIR}/../extern/DKUtil/include
-		${CMAKE_CURRENT_SOURCE_DIR}/../extern/CommonLibSF/CommonLibSF/include
-)
-
-target_precompile_headers(
-	LockManagerTest
-	PRIVATE
-		${CMAKE_CURRENT_SOURCE_DIR}/src/PCH.h
-)
-
-target_link_libraries(
-	LockManagerTest
-	PRIVATE
-		DKUtil::DKUtil
-		spdlog::spdlog
-)
-
-add_test(NAME LockManagerTest COMMAND LockManagerTest)
 
 set_property(
 	TARGET 

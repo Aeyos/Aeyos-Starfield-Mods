@@ -54,7 +54,13 @@ After a successful Release build, create the Starfield mod archive:
 This creates:
 
 - `Package\Data\SFSE\Plugins\DontTouchMyFavs.dll`
-- `Package\DontTouchMyFavs.v1.0.2.zip`
+- `Package\DontTouchMyFavs.v1.0.3.zip`
+
+UI detection checks for:
+
+- Praxis: `Data/Interface/PraxisUI.ini`
+- StarUI: `Data/Interface/StarUI Inventory (default).ini`
+- Vanilla: neither interface profile is detected
 
 Install the zip with a mod manager or extract the `Data` folder into the Starfield game directory. SFSE must already be installed.
 

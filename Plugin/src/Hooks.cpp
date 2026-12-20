@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <chrono>
 #include <string>
+#include <filesystem>
 
 #include <Windows.h>
 
@@ -19,6 +20,8 @@ namespace DontTouchMyFavs::Hooks
 		constexpr std::int32_t kLockKey = 0x46;
 		constexpr std::uint32_t kPlayerContainerFormId = 0x00000014;
 		constexpr std::chrono::milliseconds kHoldDuration{ 500 };
+
+		UiProfile g_uiProfile = UiProfile::kVanilla;
 
 		bool g_fWasDown = false;
 		std::chrono::steady_clock::time_point g_fPressedAt{};
@@ -89,6 +92,12 @@ namespace DontTouchMyFavs::Hooks
 
 			RE::Scaleform::GFx::Value textField;
 			if (!countClip.GetMember("Text_tf", &textField)) {
+				RE::Scaleform::GFx::Value textClip;
+				if (countClip.GetMember("Text_mc", &textClip) && textClip.IsObject()) {
+					textClip.GetMember("Text_tf", &textField);
+				}
+			}
+			if (!textField.IsObject() && !textField.IsDisplayObject()) {
 				return;
 			}
 
@@ -285,8 +294,44 @@ namespace DontTouchMyFavs::Hooks
 		};
 	}
 
+	UiProfile DetectUiProfile() noexcept
+	{
+		std::error_code ec;
+		const bool praxis =
+			std::filesystem::exists("Data/Interface/PraxisUI.ini", ec) &&
+			!ec &&
+			std::filesystem::exists("Data/Interface/inventorymenu.swf", ec) &&
+			!ec &&
+			std::filesystem::exists("Data/Interface/containermenu.swf", ec) &&
+			!ec;
+		if (praxis) {
+			return UiProfile::kPraxis;
+		}
+
+		if (std::filesystem::exists("Data/Interface/StarUI Inventory (default).ini", ec) && !ec) {
+			return UiProfile::kStarUi;
+		}
+
+		return UiProfile::kVanilla;
+	}
+
+	const char* GetUiProfileName(UiProfile a_profile) noexcept
+	{
+		switch (a_profile) {
+		case UiProfile::kPraxis:
+			return "PraxisUI";
+		case UiProfile::kStarUi:
+			return "StarUI";
+		case UiProfile::kVanilla:
+		default:
+			return "Vanilla";
+		}
+	}
+
 	bool Install() noexcept
 	{
+		g_uiProfile = DetectUiProfile();
+		INFO("Detected UI profile: {}", GetUiProfileName(g_uiProfile));
 		const auto runtime = REL::Module::get().version();
 		if (runtime != REL::Version(1, 8, 86, 0) &&
 			runtime != REL::Version(1, 7, 36, 0)) {
@@ -295,7 +340,6 @@ namespace DontTouchMyFavs::Hooks
 				runtime.string());
 			return false;
 		}
-
 		const bool transfer = TransferHook::Install();
 		INFO("Dont Touch My Favs hook: transfer={}", transfer);
 
