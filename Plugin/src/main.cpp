@@ -1,45 +1,33 @@
 /*
  * Dont Touch My Favs
- * Starfield lock and minimum-quantity inventory mod
+ * Lock inventory items in Starfield so they cannot be dropped, stored or sold.
  * https://github.com/Aeyos/Starfield-Dont-Touch-My-Favs
  */
 
-#include "LockManager.h"
 #include "Hooks.h"
+
+#include <Windows.h>
 
 namespace
 {
-	void MessageCallback(SFSE::MessagingInterface::Message* a_msg) noexcept
+	[[nodiscard]] std::filesystem::path GetPluginDirectory()
 	{
-		switch (a_msg->type) {
-		case SFSE::MessagingInterface::kPostLoad:
-			INFO("Post-load phase reached");
-			break;
-		case SFSE::MessagingInterface::kPostPostLoad:
-			INFO(
-				"Detected UI profile: {}",
-				DontTouchMyFavs::Hooks::GetUiProfileName(
-					DontTouchMyFavs::Hooks::DetectUiProfile()));
-			INFO("Runtime hooks disabled by safe compatibility mode");
-			break;
-		default:
-			break;
-		}
+		HMODULE module = nullptr;
+		::GetModuleHandleExW(
+			GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+			reinterpret_cast<LPCWSTR>(&GetPluginDirectory),
+			&module);
+
+		wchar_t path[1024]{};
+		::GetModuleFileNameW(module, path, static_cast<DWORD>(std::size(path)));
+		return std::filesystem::path(path).parent_path();
 	}
 }
 
-DLLEXPORT bool SFSEAPI SFSEPlugin_Load(const SFSE::LoadInterface* a_sfse)
+SFSE_PLUGIN_LOAD(const SFSE::LoadInterface* a_sfse)
 {
-#ifndef NDEBUG
-	MessageBoxA(NULL, "Dont Touch My Favs loaded. Attach the debugger or continue execution.", Plugin::NAME.data(), NULL);
-#endif
-
-	SFSE::Init(a_sfse, false);
-	INFO("{} v{} loaded", Plugin::NAME, Plugin::Version);
-	INFO("Container lock and minimum-quantity subsystem initialized");
-
-	DontTouchMyFavs::LockManager::GetSingleton().Load();
-
-	SFSE::GetMessagingInterface()->RegisterListener(MessageCallback);
+	SFSE::Init(a_sfse);
+	Hooks::Install(GetPluginDirectory());
+	// Stay loaded even if this fails: some of the hooks may already point into this module.
 	return true;
 }

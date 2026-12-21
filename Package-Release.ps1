@@ -1,32 +1,27 @@
-param(
-    [string]$Configuration = "Release",
-    [string]$Version = "1.0.6"
-)
-
+# Builds the plugin and creates Package\DontTouchMyFavs.v<version>.zip for a mod manager.
 $ErrorActionPreference = "Stop"
 
 $repo = $PSScriptRoot
-$buildDll = Join-Path $repo "build\windows\x64\release\DontTouchMyFavs.dll"
-if (!(Test-Path $buildDll)) {
-    $buildDll = Join-Path $repo "build\DontTouchMyFavs.dll"
+$version = [regex]::Match((Get-Content "$repo\xmake.lua" -Raw), 'set_version\("([^"]+)"\)').Groups[1].Value
+$archive = "$repo\Package\DontTouchMyFavs.v$version.zip"
+$staging = "$repo\build\package"
+$plugins = "$staging\Data\SFSE\Plugins"
+
+$xmake = (Get-Command xmake -ErrorAction SilentlyContinue).Source
+if (!$xmake) { $xmake = "$env:ProgramFiles\xmake\xmake.exe" }
+
+Push-Location $repo
+try {
+    & $xmake config -y -p windows -a x64 -m release
+    if ($LASTEXITCODE -ne 0) { throw "xmake config failed" }
+    & $xmake build -y DontTouchMyFavs
+    if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+} finally {
+    Pop-Location
 }
-if (!(Test-Path $buildDll)) {
-    throw "Built DLL not found. Build the plugin first: cmake --build build --config $Configuration"
-}
 
-$packageRoot = Join-Path $repo "Package"
-$pluginDir = Join-Path $packageRoot "Data\SFSE\Plugins"
-$archive = Join-Path $packageRoot "DontTouchMyFavs.v$Version.zip"
-
-New-Item -ItemType Directory -Force $pluginDir | Out-Null
-Copy-Item $buildDll (Join-Path $pluginDir "DontTouchMyFavs.dll") -Force
-
-if (Test-Path $archive) {
-    Remove-Item $archive -Force
-}
-
-Compress-Archive -Path (Join-Path $packageRoot "Data") -DestinationPath $archive -Force
-
+if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
+New-Item -ItemType Directory -Force $plugins, "$repo\Package" | Out-Null
+Copy-Item "$repo\build\windows\x64\release\DontTouchMyFavs.dll", "$repo\Plugin\DontTouchMyFavs.ini" $plugins
+Compress-Archive -Path "$staging\Data" -DestinationPath $archive -Force
 Write-Host "Packaged: $archive"
-Write-Host "Contents:"
-Get-ChildItem $pluginDir -Recurse | ForEach-Object { Write-Host "  $($_.FullName.Substring($packageRoot.Length + 1))" }

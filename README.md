@@ -1,78 +1,50 @@
 # Dont Touch My Favs
 
-An SFSE plugin for Starfield that adds item locking to inventory and container UI.
+An SFSE plugin for Starfield with PraxisUI: press a key to lock an item so you cannot drop, store or sell it by accident, or to always keep a minimum amount of it.
 
-## Behavior
+## Usage
 
-- **Locked items remain usable**: Weapons, armor, aids, ammo, and other consumables work normally while locked.
-- **Locked items cannot leave the current container**: Transfer and sell actions are blocked for that container.
-- **Hold the Lock action**: Set a minimum quantity for the selected stack.
-- **Minimum quantity**: Only units above the configured minimum can be taken from the container.
+Highlight an item in the inventory, a container, your ship's cargo or at a vendor:
 
-## Controls
+- **Tap F** to lock it. It gets an `[L]` in front of its name. Tap again to unlock it, or to remove a minimum.
+- **Hold F** to set a minimum. Choose the amount in the quantity window and confirm; nothing is dropped or moved. The item then shows the amount, such as `[20]`. With fewer than 5 of an item, and at a vendor, there is no window and the amount you have is used.
 
-- In the full-screen `InventoryMenu` only, press **F** to toggle the selected item lock.
-- Hold **F** for 500 ms to set the item's minimum quantity to the currently shown stack quantity.
-- F does not activate in `HUDMenu`, quick loot, or in-world overlays.
+Locked items cannot be dropped, stored or sold. With a minimum, only the excess can go: "all" means everything above the minimum.
 
-Locked selected items show **[LOCK]** immediately before their quantity in the inventory row.
+- "Sell all" and "Store all" follow the same rules.
+- "Store all resources" does nothing if any resource has a lock or minimum, because the game moves them in one go.
+- You can still equip, use and consume everything.
 
-## Status
+A lock applies to the kind of item, so it covers all copies, and it is shared by all characters and saves. It protects what you carry: you can take locked items out of a container or ship, and selling straight from your ship's cargo is not blocked.
 
-The lock-state core, JSON persistence, and a transfer virtual-function guard are implemented and build successfully with CommonLibSF.
+## Installation
 
-The plugin declares Starfield `1.16.244` compatibility and deliberately disables runtime hooks unless their Address Library layout has been verified.
+Requires Starfield **1.16.244**, [SFSE](https://sfse.silverlock.org/), the Address Library for that version, and PraxisUI. Install the zip with a mod manager, or extract its `Data` folder into the game folder.
 
-The Star UI button and hold-to-set-minimum interaction are not yet implemented. They require exact reverse-engineered ContainerMenu/InventoryMenu row and Scaleform symbols for the selected Starfield runtime. The native transfer guard prevents locked-item moves once those runtime lock entries are populated.
+Change the key or the marker in `Data/SFSE/Plugins/DontTouchMyFavs.ini`. Locks are stored next to it in `DontTouchMyFavs.locks.txt`.
 
-## Requirements
+If something does not work, look at `Documents/My Games/Starfield/SFSE/Logs/DontTouchMyFavs.log`. It should say `Ready`.
 
-- Starfield Script Extender (SFSE)
-- Starfield Steam distribution
-- Windows 10/11
-- Visual Studio 2022 with Desktop development with C++
-- CMake 3.26+
-- PowerShell
-- Vcpkg with `VCPKG_ROOT` set
-- Set `SFPath` to the Starfield game folder
+## Building
 
-## Build
+Requires Visual Studio 2022 or later with the C++ workload, and [xmake](https://xmake.io) 3.0.9 or later.
 
 ```powershell
-.\make-sln-msvc.bat
-cmake --build build --config Release
+git submodule update --init --recursive
+.\Package-Release.ps1                      # builds and writes Package\DontTouchMyFavs.v<version>.zip
+xmake build tests; xmake run tests         # offline tests
 ```
 
-## Package for installation
+| File | Purpose |
+| --- | --- |
+| `Plugin/src/Hooks.cpp` | The lock key, the row marker, the minimum window, and limiting drop, transfer and sell |
+| `Plugin/src/Allowance.h` | How many of an item may leave |
+| `Plugin/src/Game.cpp` | Item handle and form ID lookups |
+| `Plugin/src/LockStore.cpp` | The list of locked items and its file |
+| `Plugin/src/Settings.cpp` | The `.ini` |
 
-After a successful Release build, create the Starfield mod archive:
-
-```powershell
-.\Package-Release.ps1
-```
-
-This creates:
-
-- `Package\Data\SFSE\Plugins\DontTouchMyFavs.dll`
-- `Package\DontTouchMyFavs.v1.0.6.zip`
-
-UI detection checks for:
-
-- Praxis: `Data/Interface/PraxisUI.ini`
-- StarUI: `Data/Interface/StarUI Inventory (default).ini`
-- Vanilla: neither interface profile is detected
-
-Install the zip with a mod manager or extract the `Data` folder into the Starfield game directory. SFSE must already be installed.
-
-The template build scripts can deploy or package the plugin when configured according to the build output and `Plugin/dist/rules`.
-
-## Repository layout
-
-- `Plugin/src/`: SFSE plugin entry point and future game hooks
-- `Plugin/dist/`: Mod package rules and default configuration
-- `Plugin/CMakeLists.txt`: Native build configuration
-- `DESIGN.md`: Locking, quantity, and persistence design
+The hooks use addresses specific to 1.16.244. A game update needs a new build with the IDs in `Hooks.cpp` and `Game.cpp` checked again. Each virtual table is verified before it is patched; if one does not match, the plugin logs an error and locking stays off.
 
 ## License
 
-The plugin template is distributed under GPL-3.0-or-later with the modding and linking exceptions included in `COPYING` and `EXCEPTIONS`.
+GPL-3.0-or-later with the modding and linking exceptions in `COPYING` and `EXCEPTIONS`.

@@ -1,16 +1,7 @@
 #pragma once
 
-namespace DontTouchMyFavs::Hooks
+namespace Hooks
 {
-	enum class UiProfile
-	{
-		kVanilla,
-		kPraxis,
-		kStarUi,
-	};
-
-	[[nodiscard]] bool Install() noexcept;
-	void UpdateInventoryUi() noexcept;
-	[[nodiscard]] UiProfile DetectUiProfile() noexcept;
-	[[nodiscard]] const char* GetUiProfileName(UiProfile a_profile) noexcept;
+	// a_directory is where the plugin, its .ini and its lock list live.
+	void Install(const std::filesystem::path& a_directory);
 }
