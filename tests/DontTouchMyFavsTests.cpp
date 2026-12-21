@@ -1,4 +1,5 @@
-// Offline tests for the parts that do not need the game. Run with: xmake run tests
+// Offline tests for the parts of Dont Touch My Favs that do not need the game.
+// Run with: xmake build tests && xmake run tests
 #include "Allowance.h"
 #include "LockStore.h"
 #include "Settings.h"
@@ -141,7 +142,7 @@ int main(int a_argc, char** a_argv)
 	std::filesystem::create_directories(dir);
 	TestLocks(dir);
 	TestAllowance();
-	TestSettings(dir, a_argc > 1 ? a_argv[1] : "Plugin/DontTouchMyFavs.ini");
+	TestSettings(dir, a_argc > 1 ? a_argv[1] : "mods/DontTouchMyFavs/DontTouchMyFavs.ini");
 	std::filesystem::remove_all(dir);
 	std::printf(g_failures ? "%d check(s) failed\n" : "All tests passed\n", g_failures);
 	return g_failures != 0;

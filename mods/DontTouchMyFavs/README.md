@@ -27,24 +27,22 @@ If something does not work, look at `Documents/My Games/Starfield/SFSE/Logs/Dont
 
 ## Building
 
-Requires Visual Studio 2022 or later with the C++ workload, and [xmake](https://xmake.io) 3.0.9 or later.
+See the [build instructions](../../README.md#building) at the root of the repository.
 
 ```powershell
-git submodule update --init --recursive
-.\Package-Release.ps1                      # builds and writes Package\DontTouchMyFavs.v<version>.zip
-xmake build tests; xmake run tests         # offline tests
+.\Package-Release.ps1 -Mod DontTouchMyFavs         # builds, tests and writes Package\DontTouchMyFavs.v<version>.zip
 ```
 
 | File | Purpose |
 | --- | --- |
-| `Plugin/src/Hooks.cpp` | The lock key, the row marker, the minimum window, and limiting drop, transfer and sell |
-| `Plugin/src/Allowance.h` | How many of an item may leave |
-| `Plugin/src/Game.cpp` | Item handle and form ID lookups |
-| `Plugin/src/LockStore.cpp` | The list of locked items and its file |
-| `Plugin/src/Settings.cpp` | The `.ini` |
+| `src/Hooks.cpp` | The lock key, the row marker, the minimum window, and limiting drop, transfer and sell |
+| `src/Allowance.h` | How many of an item may leave |
+| `src/Game.cpp` | Item handle and form ID lookups |
+| `src/LockStore.cpp` | The list of locked items and its file |
+| `src/Settings.cpp` | The `.ini` |
 
 The hooks use addresses specific to 1.16.244. A game update needs a new build with the IDs in `Hooks.cpp` and `Game.cpp` checked again. Each virtual table is verified before it is patched; if one does not match, the plugin logs an error and locking stays off.
 
 ## License
 
-GPL-3.0-or-later with the modding and linking exceptions in `COPYING` and `EXCEPTIONS`.
+GPL-3.0-or-later with the modding and linking exceptions in [COPYING](../../COPYING) and [EXCEPTIONS](../../EXCEPTIONS).
